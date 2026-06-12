@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 19%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 19%;
+    --primary: 227 65% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 227 65% 28%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 33%;
+    --accent: 37 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 227 65% 28%;
+    --radius: 0.625rem;
+
+    /* Apexia Design System */
+    --brand-blue: #142978;
+    --brand-blue-dark: #0E1E5A;
+    --muted-blue: #113A82;
+    --electric-orange: #FF9900;
+    --electric-orange-dark: #E68A00;
+    --electric-orange-light: #FFB84D;
+    --text-black: #303030;
+    --footer-dark: #141414;
+    --light-bg: #F3F3F3;
+    --muted-gray: #545454;
+    --warm-cream: #FDF5D5;
+    --error-red: #E92222;
+    --alert-red: #FF0000;
+    --success-green: #2E7D32;
+    --white: #FFFFFF;
+
+    /* Gradients */
+    --hero-gradient: linear-gradient(180deg, rgba(20, 41, 120, 0.75) 0%, rgba(17, 58, 130, 0.65) 50%, rgba(20, 20, 20, 0.85) 100%);
+    --orange-cta-gradient: linear-gradient(135deg, #FF9900 0%, #FFB84D 100%);
+    --blue-section-gradient: linear-gradient(180deg, #142978 0%, #113A82 100%);
+    --blue-section-gradient-135: linear-gradient(135deg, #142978 0%, #113A82 100%);
+    --timeline-gradient: linear-gradient(90deg, #142978 0%, #FF9900 50%, #142978 100%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: var(--text-black);
+    background-color: var(--white);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Smooth scroll for Lenis */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  /* Typography Scale */
+  .apex-h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .apex-h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  .apex-h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .apex-h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .apex-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .apex-body-small {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .apex-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Button Variants */
+  .apex-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-poppins font-medium text-base transition-all duration-300;
+    background-color: var(--brand-blue);
+    color: var(--white);
+  }
+
+  .apex-btn-primary:hover {
+    background-color: var(--brand-blue-dark);
+    transform: scale(1.02);
+  }
+
+  .apex-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-poppins font-medium text-base transition-all duration-300;
+    background-color: transparent;
+    color: var(--brand-blue);
+    border: 2px solid var(--brand-blue);
+  }
+
+  .apex-btn-secondary:hover {
+    background-color: var(--brand-blue);
+    color: var(--white);
+  }
+
+  .apex-btn-cta {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-poppins font-semibold text-base transition-all duration-300;
+    background: var(--orange-cta-gradient);
+    color: var(--white);
+  }
+
+  .apex-btn-cta:hover {
+    background: linear-gradient(135deg, #E68A00 0%, #FF9900 100%);
+    transform: scale(1.05);
+  }
+
+  .apex-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-poppins font-medium text-base transition-all duration-300;
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+  }
+
+  .apex-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Card Shadow */
+  .apex-card {
+    @apply rounded-xl transition-all duration-300;
+    background-color: var(--white);
+    box-shadow: 0 4px 24px rgba(20, 41, 120, 0.08);
+  }
+
+  .apex-card:hover {
+    box-shadow: 0 8px 32px rgba(20, 41, 120, 0.15);
+    transform: translateY(-4px);
+  }
+
+  /* Section Container */
+  .apex-container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1200px;
+  }
+
+  .apex-section-padding {
+    @apply py-20 lg:py-[100px];
+  }
+
+  /* Badge Styles */
+  .apex-badge-cpf {
+    @apply inline-flex items-center px-3 py-1 rounded-full font-poppins font-semibold text-[11px];
+    background-color: var(--electric-orange);
+    color: var(--white);
+  }
+
+  .apex-badge-domain {
+    @apply inline-flex items-center px-2.5 py-1 rounded font-poppins font-medium text-[11px] uppercase tracking-wide;
+    background-color: var(--light-bg);
+    color: var(--brand-blue);
+  }
+
+  .apex-badge-level {
+    @apply inline-flex items-center px-2 py-0.5 rounded font-poppins font-medium text-[11px];
+    background-color: #E8F0FE;
+    color: var(--muted-blue);
+  }
+}
+
+/* Swiper Custom Styles */
+.testimonial-swiper .swiper-pagination-bullet {
+  background: #142978;
+  opacity: 0.3;
+  width: 10px;
+  height: 10px;
+}
+
+.testimonial-swiper .swiper-pagination-bullet-active {
+  background: #FF9900;
+  opacity: 1;
+}
+
+.testimonial-swiper .swiper-button-next,
+.testimonial-swiper .swiper-button-prev {
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 24px rgba(20, 41, 120, 0.12);
+  color: #142978;
+  transition: all 0.3s ease;
+}
+
+.testimonial-swiper .swiper-button-next:hover,
+.testimonial-swiper .swiper-button-prev:hover {
+  background: #FF9900;
+  color: white;
+}
+
+.testimonial-swiper .swiper-button-next::after,
+.testimonial-swiper .swiper-button-prev::after {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.testimonial-swiper .swiper-button-disabled {
+  opacity: 0.3;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
